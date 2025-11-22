@@ -1,0 +1,181 @@
+================================================================================
+QUICK START GUIDE - Customer Support Intelligence System
+================================================================================
+
+PREREQUISITES
+-------------
+1. Python 3.9 or higher
+2. OpenAI API key (Required)
+3. Pinecone API key (Optional - for persistent storage)
+
+STEP 1: SETUP ENVIRONMENT
+--------------------------
+1. Copy the environment template:
+   
+   Copy the file: config/env_template.txt
+   To project root as: .env
+   
+2. Edit .env and add your API keys:
+   
+   OPENAI_API_KEY=your_actual_key_here
+   PINECONE_API_KEY=your_pinecone_key_here  # Optional
+
+STEP 2: INSTALL DEPENDENCIES
+-----------------------------
+From the project root directory (langraph/):
+
+   pip install -r requirements.txt
+
+This will install:
+- langgraph, langchain packages
+- pinecone-client
+- sentence-transformers
+- openai
+- rich (for CLI interface)
+- And all other dependencies
+
+STEP 3: RUN THE SYSTEM
+-----------------------
+From the project root directory:
+
+   python projects/support_intelligence/run.py
+
+The system will:
+1. Initialize all services
+2. Automatically load product documentation (first time only)
+3. Start interactive CLI
+
+STEP 4: TRY EXAMPLE QUERIES
+----------------------------
+
+Once in the CLI, try these queries:
+
+📚 Documentation:
+   > How do I reset the device?
+   > Does this product support Bluetooth 5.0?
+   > What's the warranty duration?
+
+📦 Order Status:
+   > What is the status of order ORD12345?
+   > When will order ORD67890 arrive?
+
+💰 Refunds:
+   > I want a refund for order ORD67890
+   > The item is damaged, I need to return it
+
+🔄 Follow-ups (after asking about an order):
+   > When will it arrive?
+   > What's the tracking number?
+
+COMMANDS
+--------
+help    - Show help information
+session - View current session and context
+reset   - Reset conversation context
+quit    - Exit the system
+
+STEP 5: RUN AUTOMATED EXAMPLES (Optional)
+------------------------------------------
+To see all features in action:
+
+   python projects/support_intelligence/examples.py
+
+This will run through all example queries automatically.
+
+TROUBLESHOOTING
+---------------
+
+Error: "OpenAI API key not configured"
+→ Solution: Make sure .env file exists in project root with OPENAI_API_KEY set
+
+Error: "Pinecone API key not configured" (Warning only)
+→ Solution: This is optional. System will work without it but won't persist data
+→ To use Pinecone: Set PINECONE_API_KEY in .env file
+
+Error: "Module not found"
+→ Solution: Make sure you're running from the project root directory (langraph/)
+→ Install dependencies: pip install -r requirements.txt
+
+Error: "No data found in Pinecone"
+→ Solution: System auto-loads data on first run. If it fails, run manually:
+   python -c "from projects.support_intelligence.tools.data_loader import main; main()"
+
+SAMPLE ORDER IDs FOR TESTING
+-----------------------------
+ORD12345 - Shipped (USB-C Hub)
+ORD67890 - Processing (Keyboard + Mouse)
+ORD11111 - Delivered (Laptop Stand)
+ORD22222 - Cancelled (Webcam - Already refunded)
+ORD33333 - Pending (Bluetooth Speaker)
+
+PROGRAMMATIC USAGE
+------------------
+To use in your Python code:
+
+from projects.support_intelligence.graph.support_graph import SupportIntelligenceGraph
+
+# Initialize
+support = SupportIntelligenceGraph()
+
+# Process query
+result = support.process_query(
+    query="How do I reset the device?",
+    session_id="user_123"
+)
+
+# Get response
+print(result["response"])
+print(f"Intent: {result['intent']}")
+print(f"Confidence: {result['confidence']}")
+
+# With context (follow-up)
+result2 = support.process_query(
+    query="What about the warranty?",
+    session_id="user_123"  # Same session
+)
+
+# Reset session when done
+support.reset_session("user_123")
+
+FEATURES TO EXPLORE
+-------------------
+✓ Semantic search - Try different ways of asking the same question
+✓ Order tracking - Query multiple order IDs
+✓ Refund requests - Try with different orders
+✓ Context memory - Ask follow-up questions without repeating context
+✓ Intent detection - System shows which agent handled your query
+
+PROJECT STRUCTURE OVERVIEW
+---------------------------
+services/       - Backend services (vector search, orders, refunds, context)
+agents/         - Specialized agents (documentation, order, refund)
+graph/          - LangGraph orchestration
+tools/          - Utilities (routing, data loading)
+data/           - Sample data (20 product docs, 5 orders)
+config/         - Configuration settings
+cli.py          - Interactive interface
+run.py          - Quick start script
+examples.py     - Automated examples
+
+WHAT MAKES THIS SYSTEM INTELLIGENT
+-----------------------------------
+1. Semantic Search: Understands meaning, not just keywords
+2. Intent Detection: Automatically routes to the right specialist
+3. Context Awareness: Remembers conversation for follow-ups
+4. Confidence Scoring: Shows how certain the routing is
+5. Implicit References: Understands "it", "that order", etc.
+6. Multi-Agent: Specialized agents for different query types
+
+NEXT STEPS
+----------
+1. Try all the example queries
+2. Explore the conversation context with follow-ups
+3. Check session info with 'session' command
+4. Review the code to understand the architecture
+5. Extend with your own agents or services
+
+Need help? Check PROJECT_SUMMARY.txt for detailed documentation.
+
+================================================================================
+
+

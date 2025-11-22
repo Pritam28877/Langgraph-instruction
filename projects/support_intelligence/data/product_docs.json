@@ -1,0 +1,124 @@
+[
+  {
+    "id": "doc_001",
+    "category": "device_reset",
+    "title": "How to Reset the Device",
+    "text": "To reset your device to factory settings: 1) Power off the device completely. 2) Press and hold the power button and volume down button simultaneously for 10 seconds. 3) Release when you see the recovery menu. 4) Use volume buttons to navigate to 'Factory Reset' and confirm with the power button. 5) Wait 5-10 minutes for the reset to complete. Note: This will erase all data on the device. Make sure to backup your data before proceeding."
+  },
+  {
+    "id": "doc_002",
+    "category": "connectivity",
+    "title": "Bluetooth 5.0 Specifications",
+    "text": "This product supports Bluetooth 5.0 technology, providing enhanced range up to 240 meters (800 feet) in open space and improved data transfer speeds up to 2 Mbps. Bluetooth 5.0 is backward compatible with Bluetooth 4.2, 4.1, 4.0, and earlier versions. The device can maintain connections with up to 7 devices simultaneously and features improved energy efficiency for longer battery life."
+  },
+  {
+    "id": "doc_003",
+    "category": "warranty",
+    "title": "Product Warranty Information",
+    "text": "All our products come with a comprehensive 2-year limited warranty from the date of purchase. The warranty covers manufacturing defects, hardware malfunctions, and faulty components. It does NOT cover physical damage, water damage, unauthorized modifications, or normal wear and tear. To file a warranty claim, contact our support team with your order ID and proof of purchase. Warranty service includes free repair or replacement at our discretion."
+  },
+  {
+    "id": "doc_004",
+    "category": "software_update",
+    "title": "Firmware Update Instructions",
+    "text": "To update your device firmware: 1) Ensure device battery is at least 50% charged. 2) Connect to a stable Wi-Fi network. 3) Go to Settings > System > Software Update. 4) Tap 'Check for Updates'. 5) If an update is available, tap 'Download and Install'. 6) Wait for the download to complete (this may take 10-15 minutes). 7) The device will restart automatically to complete installation. Do not power off during the update process. Current firmware version: v3.2.1 (released November 2024)."
+  },
+  {
+    "id": "doc_005",
+    "category": "connectivity",
+    "title": "Wi-Fi Connection Setup",
+    "text": "To connect your device to Wi-Fi: 1) Open Settings menu. 2) Select 'Network & Internet' or 'Wi-Fi'. 3) Toggle Wi-Fi to ON. 4) Select your network from the available list. 5) Enter the network password when prompted. 6) Tap 'Connect'. The device supports 2.4GHz and 5GHz networks, 802.11 a/b/g/n/ac standards. For best performance, use a 5GHz network when available. If connection fails, try forgetting the network and reconnecting."
+  },
+  {
+    "id": "doc_006",
+    "category": "specifications",
+    "title": "Technical Specifications",
+    "text": "Device Specifications: Processor - Quad-core 2.4GHz ARM Cortex-A53, RAM - 4GB LPDDR4, Storage - 64GB eMMC (expandable up to 256GB via microSD), Display - 10.1 inch IPS LCD 1920x1200, Battery - 8000mAh Li-Po (up to 12 hours mixed use), Connectivity - Wi-Fi 802.11ac, Bluetooth 5.0, USB-C 3.1, 3.5mm audio jack, Dimensions - 245 x 165 x 8.5 mm, Weight - 520g, Operating System - Android 13 with 2 years of guaranteed updates."
+  },
+  {
+    "id": "doc_007",
+    "category": "troubleshooting",
+    "title": "Device Won't Turn On",
+    "text": "If your device won't power on, try these steps: 1) Connect the device to the charger for at least 30 minutes, ensuring the charging cable and adapter are working properly. 2) Try a different power outlet or USB port. 3) Check for signs of charging (LED indicator or screen flash). 4) Press and hold the power button for 20-30 seconds to force a restart. 5) If using a case or screen protector, remove it and try again. 6) Try the button combination: Power + Volume Up for 15 seconds. If none of these work, contact support for hardware diagnostics."
+  },
+  {
+    "id": "doc_008",
+    "category": "setup",
+    "title": "Initial Device Setup Guide",
+    "text": "First-time setup instructions: 1) Charge the device fully before first use. 2) Power on by pressing and holding the power button for 3 seconds. 3) Select your language and region. 4) Connect to Wi-Fi network. 5) Sign in with your account or create a new one. 6) Accept terms and conditions. 7) Set up biometric security (fingerprint or face unlock). 8) Restore from backup or set up as new device. 9) Install recommended system updates. 10) Customize settings to your preference. Setup typically takes 10-15 minutes."
+  },
+  {
+    "id": "doc_009",
+    "category": "audio",
+    "title": "Bluetooth Pairing Instructions",
+    "text": "To pair Bluetooth devices: 1) Ensure Bluetooth is enabled on both devices. 2) Put the accessory in pairing mode (usually hold power button for 5 seconds until LED flashes). 3) On your device, go to Settings > Bluetooth. 4) Wait for the accessory to appear in available devices list. 5) Tap the device name to pair. 6) Enter PIN if prompted (common PINs: 0000, 1234). 7) Connection confirmed when status shows 'Connected'. The device remembers up to 10 paired devices and automatically reconnects to the last used device when in range."
+  },
+  {
+    "id": "doc_010",
+    "category": "troubleshooting",
+    "title": "Wi-Fi Connection Problems",
+    "text": "If experiencing Wi-Fi connectivity issues: 1) Verify Wi-Fi is enabled in Settings. 2) Check if other devices can connect to the network. 3) Restart your device and router. 4) Forget the network in Wi-Fi settings and reconnect. 5) Ensure you're within range of the router (optimal distance: under 30 feet). 6) Check for interference from other electronics. 7) Update device firmware to latest version. 8) Reset network settings: Settings > System > Reset Options > Reset Wi-Fi. 9) If using 5GHz, try 2.4GHz instead. 10) Contact ISP if problems persist."
+  },
+  {
+    "id": "doc_011",
+    "category": "battery",
+    "title": "Battery Life Optimization",
+    "text": "To maximize battery life: 1) Reduce screen brightness or use auto-brightness. 2) Enable battery saver mode in Settings. 3) Close unused apps running in background. 4) Disable location services when not needed. 5) Turn off Wi-Fi, Bluetooth, and mobile data when not in use. 6) Reduce screen timeout duration. 7) Disable push notifications for non-essential apps. 8) Use dark mode on OLED screens. 9) Keep device updated to latest software version. 10) Avoid extreme temperatures (optimal: 16-22°C). Expected battery life: 10-12 hours mixed use, 8 hours video playback, 30 days standby."
+  },
+  {
+    "id": "doc_012",
+    "category": "storage",
+    "title": "Storage Management and Expansion",
+    "text": "Managing device storage: Internal storage capacity is 64GB with approximately 54GB available to user (10GB used by system). To check storage: Settings > Storage. To free up space: 1) Delete unused apps. 2) Clear app cache (Settings > Apps > Select app > Storage > Clear Cache). 3) Move photos/videos to cloud storage. 4) Use microSD card for additional storage (supports up to 256GB, Class 10 UHS-I recommended). To set SD card as default storage: Settings > Storage > SD Card > Format as Internal Storage. Note: Removing SD card formatted as internal storage may cause data loss."
+  },
+  {
+    "id": "doc_013",
+    "category": "security",
+    "title": "Security Features and Setup",
+    "text": "Device security features include: 1) Fingerprint scanner - register up to 5 fingerprints in Settings > Security > Fingerprint. 2) Face unlock - requires good lighting, setup in Settings > Security > Face Unlock. 3) PIN/Password/Pattern lock - minimum 4 digits. 4) App lock - lock individual apps with separate password. 5) Find My Device - locate or remotely wipe lost device. 6) Secure folder - encrypted space for sensitive files. 7) Two-factor authentication support. 8) Automatic security updates. 9) Google Play Protect for app scanning. Recommendation: Enable at least 2 security methods for optimal protection."
+  },
+  {
+    "id": "doc_014",
+    "category": "accessories",
+    "title": "Compatible Accessories",
+    "text": "Compatible accessories for your device: 1) USB-C chargers: 18W fast charging, 30W super fast charging (recommended). 2) USB-C to USB-C cables: USB 3.1 Gen 1 or higher. 3) MicroSD cards: Class 10, UHS-I, up to 256GB. 4) Bluetooth headphones: Any Bluetooth 4.0+ device. 5) USB-C hubs: Multi-port hubs with HDMI, USB-A, SD card reader. 6) Screen protectors: Tempered glass, 9H hardness. 7) Cases: Check product dimensions for proper fit. 8) Stylus pens: Capacitive stylus, fine tip (1.5mm). Always use certified accessories to prevent damage and maintain warranty coverage."
+  },
+  {
+    "id": "doc_015",
+    "category": "performance",
+    "title": "Performance Optimization Tips",
+    "text": "To improve device performance: 1) Restart device weekly to clear RAM. 2) Uninstall unused apps and bloatware. 3) Clear system cache: Settings > Storage > Cached Data > Clear. 4) Disable or uninstall app updates that caused slowdowns. 5) Reduce animations: Developer Options > Window/Transition Animation Scale > 0.5x. 6) Limit background processes: Developer Options > Background Process Limit. 7) Keep at least 10% storage free. 8) Update to latest firmware. 9) Factory reset if severe performance issues persist (backup data first). 10) Monitor battery-draining apps and restrict their background activity."
+  },
+  {
+    "id": "doc_016",
+    "category": "display",
+    "title": "Display Settings and Calibration",
+    "text": "Display customization options: Screen size: 10.1 inches, Resolution: 1920x1200 (224 PPI), Panel type: IPS LCD. Settings available: 1) Brightness: Auto or manual (0-100%). 2) Night Light/Blue Light Filter: Reduces eye strain, schedule recommended. 3) Color mode: Natural, Vivid, or Custom. 4) Font size: Small to Huge. 5) Display size: Zoom interface elements. 6) Screen timeout: 15 seconds to 30 minutes. 7) Screen rotation: Auto-rotate or fixed orientation. For best experience: Enable auto-brightness, use Night Light after 8 PM, set timeout to 1-2 minutes to save battery."
+  },
+  {
+    "id": "doc_017",
+    "category": "camera",
+    "title": "Camera Features and Settings",
+    "text": "Camera specifications and features: Rear camera: 13MP f/2.0 with autofocus, LED flash, 1080p video @ 30fps. Front camera: 8MP f/2.2 fixed focus, 720p video. Features: HDR mode, Panorama, Beauty mode, Manual controls (ISO, shutter speed, white balance), Grid lines, Timer (3/10 seconds), Geo-tagging. To improve photo quality: 1) Clean camera lens regularly. 2) Use HDR in high-contrast scenes. 3) Tap to focus before shooting. 4) Use manual mode for advanced control. 5) Enable stabilization for video. 6) Avoid digital zoom, move closer instead. Storage: Photos saved to DCIM folder, can be set to save to SD card."
+  },
+  {
+    "id": "doc_018",
+    "category": "audio",
+    "title": "Audio Settings and Equalizer",
+    "text": "Audio capabilities: Dual stereo speakers, 3.5mm audio jack, Hi-Res audio support, Dolby Atmos enhancement. Settings: 1) Volume controls: Media, Alarm, Ring, Notification (independent). 2) Sound mode: Normal, Music, Movie, Gaming. 3) Equalizer: 10-band with presets (Rock, Pop, Jazz, Classical, Custom). 4) Surround sound: Virtual 7.1 channel. 5) Separate app volume control. 6) Adaptive sound: Auto-adjusts based on content. For best audio: Use wired headphones for Hi-Res, enable Dolby Atmos for movies, customize EQ for music. Maximum volume: 85dB (safe listening level)."
+  },
+  {
+    "id": "doc_019",
+    "category": "connectivity",
+    "title": "USB-C Port Functions",
+    "text": "USB-C port capabilities: Standard: USB 3.1 Gen 1 (5 Gbps transfer speed). Functions: 1) Charging: 18W fast charging, 30W with compatible charger. 2) Data transfer: Connect to PC for file transfer (MTP/PTP protocols). 3) Display output: HDMI, DisplayPort via USB-C hub (up to 4K @ 30Hz). 4) Audio: USB-C headphones supported. 5) OTG (On-The-Go): Connect USB peripherals (keyboards, mice, flash drives). 6) Reverse charging: Can charge other devices (enable in Settings > Battery > Wireless & OTG). Note: Use certified USB-C cables only. Data transfer speed depends on cable quality (USB 2.0 vs 3.1)."
+  },
+  {
+    "id": "doc_020",
+    "category": "parental_controls",
+    "title": "Parental Controls and Family Link",
+    "text": "Setting up parental controls: 1) Install Google Family Link on parent and child devices. 2) Create child account or add existing account. 3) Set up device: Settings > Digital Wellbeing > Parental Controls. Controls available: 1) Screen time limits: Set daily limits per day or schedule. 2) App restrictions: Block specific apps or age-appropriate content only. 3) Bedtime mode: Auto-lock device during sleep hours. 4) Location tracking: Track device location. 5) Content filters: Filter web searches and YouTube content. 6) App approval: Require approval for app downloads. 7) Activity reports: View usage statistics. Family Link account required for children under 13."
+  }
+]
+
+

@@ -1,0 +1,30 @@
+# OpenAI Configuration (Required)
+OPENAI_API_KEY=your_openai_api_key_here
+OPENAI_MODEL=gpt-4-turbo-preview
+OPENAI_EMBEDDING_MODEL=text-embedding-3-small
+
+# Pinecone Configuration (Required for persistent vector storage)
+PINECONE_API_KEY=your_pinecone_api_key_here
+PINECONE_ENVIRONMENT=us-east-1
+PINECONE_INDEX_NAME=support-docs
+PINECONE_INDEX_DIMENSION=1536
+PINECONE_NAMESPACE=product-docs
+
+# LangSmith Configuration (Optional - for debugging/monitoring)
+LANGCHAIN_TRACING_V2=false
+LANGCHAIN_API_KEY=your_langsmith_api_key_here
+LANGCHAIN_PROJECT=support-intelligence
+
+# Application Configuration
+ENVIRONMENT=development
+LOG_LEVEL=INFO
+
+# Vector Search Configuration
+VECTOR_SEARCH_TOP_K=3
+SIMILARITY_THRESHOLD=0.7
+
+# Context Configuration
+MAX_CONVERSATION_HISTORY=10
+SESSION_TIMEOUT_MINUTES=30
+
+

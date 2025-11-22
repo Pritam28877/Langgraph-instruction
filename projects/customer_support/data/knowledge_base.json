@@ -1,0 +1,51 @@
+[
+  {
+    "id": "kb-001",
+    "category": "technical",
+    "question": "How to reset password",
+    "answer": "Click on 'Forgot Password' on the login page, enter your email, and follow the instructions sent to your inbox."
+  },
+  {
+    "id": "kb-002",
+    "category": "technical",
+    "question": "Login issues",
+    "answer": "Try clearing your browser cache, check if Caps Lock is on, or try resetting your password. If issue persists, contact technical support."
+  },
+  {
+    "id": "kb-003",
+    "category": "billing",
+    "question": "Refund policy",
+    "answer": "We offer a 30-day money-back guarantee. Contact billing support with your order number to process a refund."
+  },
+  {
+    "id": "kb-004",
+    "category": "billing",
+    "question": "Update payment method",
+    "answer": "Go to Settings > Billing > Payment Methods. You can add, remove, or update your payment information there."
+  },
+  {
+    "id": "kb-005",
+    "category": "general",
+    "question": "How to contact support",
+    "answer": "You can reach us via email at support@company.com, live chat on our website, or call us at 1-800-SUPPORT."
+  },
+  {
+    "id": "kb-006",
+    "category": "general",
+    "question": "Business hours",
+    "answer": "Our support team is available Monday-Friday, 9 AM - 6 PM EST. Live chat and email support available 24/7."
+  },
+  {
+    "id": "kb-007",
+    "category": "technical",
+    "question": "App crashes",
+    "answer": "Try updating to the latest version, restart your device, or reinstall the app. Make sure your device meets minimum requirements."
+  },
+  {
+    "id": "kb-008",
+    "category": "billing",
+    "question": "Invoice copies",
+    "answer": "All invoices are automatically sent to your registered email. You can also download them from Settings > Billing > Invoices."
+  }
+]
+

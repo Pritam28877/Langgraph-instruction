@@ -1,0 +1,43 @@
+[
+  {
+    "ticket_id": "TECH-001",
+    "customer": "John Doe",
+    "issue": "Cannot login to account",
+    "status": "open",
+    "priority": "high",
+    "category": "technical"
+  },
+  {
+    "ticket_id": "BILL-001",
+    "customer": "Jane Smith",
+    "issue": "Charged twice for subscription",
+    "status": "open",
+    "priority": "high",
+    "category": "billing"
+  },
+  {
+    "ticket_id": "GEN-001",
+    "customer": "Bob Wilson",
+    "issue": "How to change password",
+    "status": "resolved",
+    "priority": "low",
+    "category": "general"
+  },
+  {
+    "ticket_id": "TECH-002",
+    "customer": "Alice Brown",
+    "issue": "App crashes on startup",
+    "status": "in_progress",
+    "priority": "critical",
+    "category": "technical"
+  },
+  {
+    "ticket_id": "BILL-002",
+    "customer": "Charlie Davis",
+    "issue": "Need invoice copy",
+    "status": "resolved",
+    "priority": "low",
+    "category": "billing"
+  }
+]
+

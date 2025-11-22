@@ -1,0 +1,380 @@
+================================================================================
+SYSTEM ARCHITECTURE - Customer Support Intelligence System
+================================================================================
+
+HIGH-LEVEL ARCHITECTURE
+-----------------------
+
+┌─────────────────────────────────────────────────────────────────────┐
+│                        USER INTERFACE LAYER                          │
+│  ┌────────────┐  ┌────────────┐  ┌────────────────────────────┐   │
+│  │ CLI (Rich) │  │ run.py     │  │ examples.py (Demo)         │   │
+│  └────────────┘  └────────────┘  └────────────────────────────┘   │
+└────────────────────────────────┬────────────────────────────────────┘
+                                  │
+┌─────────────────────────────────▼────────────────────────────────────┐
+│                    ORCHESTRATION LAYER                                │
+│  ┌──────────────────────────────────────────────────────────────┐   │
+│  │  SupportIntelligenceGraph (LangGraph)                        │   │
+│  │  ┌────────────┐  ┌─────────────────────────────────────┐    │   │
+│  │  │  Router    │→ │  Intent Detection & Routing Logic   │    │   │
+│  │  └────────────┘  └─────────────────────────────────────┘    │   │
+│  └──────────────────────────────────────────────────────────────┘   │
+└────────────────┬──────────────┬──────────────┬──────────────────────┘
+                 │              │              │
+     ┌───────────▼───┐  ┌──────▼──────┐  ┌───▼──────────┐
+     │Documentation  │  │   Order     │  │   Refund     │
+     │    Agent      │  │   Agent     │  │   Agent      │
+     └───────┬───────┘  └──────┬──────┘  └───┬──────────┘
+             │                 │              │
+┌────────────▼─────────────────▼──────────────▼─────────────────────┐
+│                       SERVICES LAYER                               │
+│  ┌──────────────┐  ┌──────────────┐  ┌─────────────────────┐     │
+│  │   Pinecone   │  │  Order API   │  │  Refund Service     │     │
+│  │Vector Search │  │   Service    │  │                     │     │
+│  └──────────────┘  └──────────────┘  └─────────────────────┘     │
+│  ┌──────────────────────────────────────────────────────────┐     │
+│  │        Conversation Context Manager                       │     │
+│  │  (Session Memory & Implicit Reference Resolution)        │     │
+│  └──────────────────────────────────────────────────────────┘     │
+└────────────────────────────────────────────────────────────────────┘
+
+DATA FLOW
+---------
+
+1. USER QUERY INPUT
+   ↓
+2. ROUTER NODE (Intent Detection)
+   - Analyzes query using keyword matching
+   - Detects order ID patterns
+   - Checks conversation context for implicit references
+   - Calculates confidence scores
+   ↓
+3. CONDITIONAL ROUTING
+   Based on intent, routes to:
+   - documentation → Documentation Agent
+   - order_status → Order Agent  
+   - refund → Refund Agent
+   ↓
+4. AGENT PROCESSING
+   Each agent:
+   - Calls appropriate service(s)
+   - Generates response using LLM
+   - Updates state with results
+   ↓
+5. CONTEXT UPDATE
+   - Stores conversation turn
+   - Updates session context
+   - Tracks entities (order IDs, products, etc.)
+   ↓
+6. RESPONSE TO USER
+
+
+COMPONENT DETAILS
+-----------------
+
+1. ROUTING LOGIC (tools/routing.py)
+   ┌─────────────────────────────────────────────────────────┐
+   │ IntentRouter                                             │
+   │ ┌──────────────────────────────────────────────────┐   │
+   │ │ Keyword Matching:                                │   │
+   │ │ - Refund keywords (highest priority)             │   │
+   │ │ - Order status keywords                          │   │
+   │ │ - Documentation keywords                         │   │
+   │ │                                                   │   │
+   │ │ Pattern Matching:                                │   │
+   │ │ - Order ID format (ORD#####)                     │   │
+   │ │                                                   │   │
+   │ │ Context Analysis:                                │   │
+   │ │ - Implicit references ("it", "my order")         │   │
+   │ │ - Follow-up detection                            │   │
+   │ │                                                   │   │
+   │ │ Output: (intent, confidence, explanation)        │   │
+   │ └──────────────────────────────────────────────────┘   │
+   └─────────────────────────────────────────────────────────┘
+
+2. VECTOR SEARCH SERVICE (services/vector_search/)
+   ┌─────────────────────────────────────────────────────────┐
+   │ PineconeVectorSearch                                     │
+   │ ┌──────────────────────────────────────────────────┐   │
+   │ │ - OpenAI Embeddings (text-embedding-3-small)     │   │
+   │ │ - Pinecone client initialization                 │   │
+   │ │ - Index management (create/connect)              │   │
+   │ │                                                   │   │
+   │ │ Methods:                                          │   │
+   │ │ • upsert_documents() - Load docs to Pinecone     │   │
+   │ │ • search() - Semantic similarity search          │   │
+   │ │ • delete_all() - Clear namespace                 │   │
+   │ │ • get_stats() - Index statistics                 │   │
+   │ │                                                   │   │
+   │ │ Features:                                         │   │
+   │ │ • Top-K retrieval (configurable)                 │   │
+   │ │ • Similarity threshold filtering                 │   │
+   │ │ • Metadata filtering support                     │   │
+   │ └──────────────────────────────────────────────────┘   │
+   └─────────────────────────────────────────────────────────┘
+
+3. ORDER API SERVICE (services/order_api/)
+   ┌─────────────────────────────────────────────────────────┐
+   │ OrderStatusAPI                                           │
+   │ ┌──────────────────────────────────────────────────┐   │
+   │ │ Mock Database: 5 sample orders                   │   │
+   │ │ - ORD12345: Shipped                              │   │
+   │ │ - ORD67890: Processing                           │   │
+   │ │ - ORD11111: Delivered                            │   │
+   │ │ - ORD22222: Cancelled/Refunded                   │   │
+   │ │ - ORD33333: Pending                              │   │
+   │ │                                                   │   │
+   │ │ Methods:                                          │   │
+   │ │ • get_order_status() - Fetch order by ID         │   │
+   │ │ • get_orders_by_email() - Customer lookup        │   │
+   │ │ • is_valid_order_id() - Format validation        │   │
+   │ │ • format_order_response() - Readable formatting  │   │
+   │ │                                                   │   │
+   │ │ Returns: Complete order details with tracking    │   │
+   │ └──────────────────────────────────────────────────┘   │
+   └─────────────────────────────────────────────────────────┘
+
+4. REFUND SERVICE (services/refund/)
+   ┌─────────────────────────────────────────────────────────┐
+   │ RefundService                                            │
+   │ ┌──────────────────────────────────────────────────┐   │
+   │ │ Methods:                                          │   │
+   │ │ • create_refund_request() - Generate request     │   │
+   │ │ • get_refund_request() - Fetch by ID             │   │
+   │ │ • get_eligibility() - Check 30-day policy        │   │
+   │ │ • _calculate_priority() - Based on reason        │   │
+   │ │                                                   │   │
+   │ │ Priority Calculation:                             │   │
+   │ │ - HIGH: damaged, defective, wrong item           │   │
+   │ │ - MEDIUM: quality issues, not as described       │   │
+   │ │ - NORMAL: other reasons                          │   │
+   │ │                                                   │   │
+   │ │ Generates: Unique request ID (REF-XXXXXXXX)      │   │
+   │ └──────────────────────────────────────────────────┘   │
+   └─────────────────────────────────────────────────────────┘
+
+5. CONTEXT MANAGER (services/context/)
+   ┌─────────────────────────────────────────────────────────┐
+   │ ConversationContext                                      │
+   │ ┌──────────────────────────────────────────────────┐   │
+   │ │ Session Storage (In-Memory)                      │   │
+   │ │ Key: session_id → Context Dict                   │   │
+   │ │                                                   │   │
+   │ │ Tracked Data:                                     │   │
+   │ │ • conversation_history (last N turns)            │   │
+   │ │ • last_query, last_response                      │   │
+   │ │ • last_order_id, last_product                    │   │
+   │ │ • mentioned_items                                │   │
+   │ │ • intent_history                                 │   │
+   │ │ • timestamps (created, last_activity)            │   │
+   │ │                                                   │   │
+   │ │ Features:                                         │   │
+   │ │ • Auto-expiry (30 min timeout)                   │   │
+   │ │ • Implicit reference resolution                  │   │
+   │ │ • Session info and statistics                    │   │
+   │ └──────────────────────────────────────────────────┘   │
+   └─────────────────────────────────────────────────────────┘
+
+
+AGENT ARCHITECTURE
+------------------
+
+All agents follow the same pattern:
+
+┌──────────────────────────────────────────────────────┐
+│ BaseAgent Pattern                                     │
+│ ┌────────────────────────────────────────────────┐  │
+│ │ __init__(dependencies)                         │  │
+│ │ - Initialize LLM                                │  │
+│ │ - Store service dependencies                    │  │
+│ │                                                  │  │
+│ │ handle(state: Dict) → Dict                      │  │
+│ │ 1. Extract query from state                     │  │
+│ │ 2. Call appropriate service(s)                  │  │
+│ │ 3. Generate LLM response with context           │  │
+│ │ 4. Update state with results                    │  │
+│ │ 5. Return updated state                         │  │
+│ └────────────────────────────────────────────────┘  │
+└──────────────────────────────────────────────────────┘
+
+Specific Agents:
+
+1. DocumentationAgent
+   Dependencies: PineconeVectorSearch
+   Process: Query → Vector Search → LLM Response Generation
+
+2. OrderAgent
+   Dependencies: OrderStatusAPI
+   Process: Extract Order ID → API Lookup → Format Response
+
+3. RefundAgent
+   Dependencies: OrderStatusAPI, RefundService
+   Process: Extract Order → Check Eligibility → Create Request → Generate Response
+
+
+STATE SCHEMA
+------------
+
+TypedDict: SupportState
+┌────────────────────────────────────────────────────────┐
+│ messages: Sequence[BaseMessage]  # LangChain messages  │
+│ customer_query: str              # Original query      │
+│ query_intent: Literal            # Detected intent     │
+│ session_id: str                  # Session identifier  │
+│ context_references: Dict         # Implicit refs       │
+│ conversation_history: List       # Past turns          │
+│ current_agent: str               # Active agent        │
+│ resolution: str                  # Response text       │
+│ kb_results: List[Dict]           # Vector search hits  │
+│ last_order: Optional[Dict]       # Order data          │
+│ refund_request: Optional[Dict]   # Refund data         │
+│ context_manager: Any             # Context instance    │
+│ needs_escalation: bool           # Escalation flag     │
+│ confidence_score: float          # Routing confidence  │
+└────────────────────────────────────────────────────────┘
+
+
+GRAPH WORKFLOW
+--------------
+
+Entry Point: "router"
+
+router_node:
+  ├─ Detect intent using IntentRouter
+  ├─ Extract context references
+  ├─ Calculate confidence score
+  └─ Update state with routing decision
+
+Conditional Edges (based on query_intent):
+  ├─ "documentation" → documentation_node
+  ├─ "order_status" → order_status_node
+  └─ "refund" → refund_node
+
+Agent Nodes:
+  ├─ documentation_node → END
+  ├─ order_status_node → END
+  └─ refund_node → END
+
+
+CONFIGURATION
+-------------
+
+Settings Hierarchy:
+1. Environment variables (.env file)
+2. settings.py defaults
+3. Runtime overrides
+
+Key Configuration Points:
+┌──────────────────────────────────────────────────────┐
+│ Vector Search:                                       │
+│ • VECTOR_SEARCH_TOP_K = 3                            │
+│ • SIMILARITY_THRESHOLD = 0.7                         │
+│ • PINECONE_INDEX_DIMENSION = 1536                    │
+│                                                       │
+│ Context:                                              │
+│ • MAX_CONVERSATION_HISTORY = 10                      │
+│ • SESSION_TIMEOUT_MINUTES = 30                       │
+│                                                       │
+│ LLM:                                                  │
+│ • OPENAI_MODEL = gpt-4-turbo-preview                 │
+│ • OPENAI_EMBEDDING_MODEL = text-embedding-3-small    │
+└──────────────────────────────────────────────────────┘
+
+
+ERROR HANDLING
+--------------
+
+Layer 1: Service Level
+  - Try/except in all service methods
+  - Log errors with context
+  - Return None or empty results on failure
+
+Layer 2: Agent Level
+  - Handle service failures gracefully
+  - Generate fallback responses
+  - Update state with error information
+
+Layer 3: Graph Level
+  - Catch all unhandled exceptions
+  - Return user-friendly error messages
+  - Log full stack traces
+
+Layer 4: CLI Level
+  - Display errors in rich format
+  - Suggest remediation steps
+  - Allow continuation after errors
+
+
+SCALABILITY CONSIDERATIONS
+---------------------------
+
+Current Implementation:
+- In-memory context storage
+- Single-process execution
+- Synchronous processing
+
+Production Enhancements:
+1. Replace in-memory context with Redis/database
+2. Add request queuing (Celery/RQ)
+3. Implement caching layer
+4. Add rate limiting
+5. Horizontal scaling with load balancer
+6. Async processing for I/O operations
+7. Database for persistent order/refund data
+
+
+SECURITY CONSIDERATIONS
+-----------------------
+
+Implemented:
+✓ API keys via environment variables
+✓ No hardcoded credentials
+✓ Input validation (order ID format)
+
+Production Additions:
+- User authentication
+- Rate limiting per user
+- Query sanitization
+- PII handling and encryption
+- Audit logging
+- RBAC for agent access
+
+
+TESTING STRATEGY
+----------------
+
+Unit Tests (Recommended):
+- Service layer: Mock external dependencies
+- Agent layer: Mock services
+- Router: Test intent detection accuracy
+
+Integration Tests (Recommended):
+- End-to-end query processing
+- Context persistence across turns
+- Multi-turn conversations
+
+Manual Testing (Provided):
+- Interactive CLI for exploratory testing
+- examples.py for automated scenario testing
+- Rich output for debugging
+
+
+MONITORING & OBSERVABILITY
+---------------------------
+
+Current:
+- Python logging throughout
+- Rich console output
+- Session statistics
+
+Production:
+- LangSmith integration (optional)
+- Custom metrics (response time, accuracy)
+- Error rate monitoring
+- User satisfaction tracking
+- Agent performance analytics
+
+================================================================================
+
+
